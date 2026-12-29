@@ -34,11 +34,12 @@
   <div class="wrap">
     <div class="proj-title">
       <h1>Resume</h1>
-      <p class="lede">Computer Science student specializing in Artificial Intelligence at DigiPen Institute of Technology. Focused on robotics and autonomous systems: perception, control, and the machine learning behind them.</p>
+      <p class="lede">Computer Science (Artificial Intelligence) student seeking a Summer 2027 Software Engineering internship in autonomy and perception.</p>
       <div class="actions"><a class="btn primary" href="Justin_Ortega_Resume.pdf">Download PDF</a></div>
     </div>
     <dl class="facts">
       <div><dt>Email</dt><dd><a href="mailto:ortegagolf@outlook.com">ortegagolf@outlook.com</a></dd></div>
+      <div><dt>Location</dt><dd>Redmond, WA</dd></div>
       <div><dt>Online</dt><dd><a href="https://linkedin.com/in/justinort-machine-learning/" target="_blank" rel="noopener">LinkedIn</a>, <a href="https://github.com/Jort12" target="_blank" rel="noopener">GitHub</a></dd></div>
     </dl>
   </div>
@@ -46,64 +47,67 @@
 <div class="wrap resume">
   <section>
     <h2>Profile</h2>
-    <p>Built and published a NumPy-based neural network library to PyPI with backpropagation derived from scratch, and developed reinforcement learning and fuzzy logic agents for a national AI competition.</p>
+    <p>Leads software and ML for a search-and-rescue drone team operating in GPS-degraded canopy environments, published a PyPI deep learning library, and built retrieval pipelines at a stealth AI startup.</p>
   </section>
   <section>
-    <h2>Projects</h2>
+    <h2>Skills</h2>
+    <dl class="facts">
+  <div><dt>Autonomy and perception</dt><dd>Computer vision, RGB-D perception, sensor fusion, state estimation (error-state Kalman filter), visual-inertial odometry, Project AirSim, reinforcement learning</dd></div>
+  <div><dt>Programming</dt><dd>Python, C++</dd></div>
+  <div><dt>ML and deep learning</dt><dd>PyTorch, TensorFlow, scikit-learn, NumPy, Pandas, deep learning, XGBoost, Bayesian modeling</dd></div>
+  <div><dt>Systems and infrastructure</dt><dd>Raspberry Pi 5 (embedded), Docker Compose, GitHub Actions, GitLab CI, PostgreSQL, ClickHouse</dd></div>
+  <div><dt>Tools</dt><dd>Git, Jupyter, Claude Code</dd></div>
+</dl>
+  </section>
+  <section>
+    <h2>Project experience</h2>
     <div>
       <article class="job">
-        <h3><a href="projects/recon-drone.html">Autonomous recon drone</a></h3>
-        <p class="when">Head Machine Learning Engineer, team project. Apr 2026 to present</p>
+        <h3><a href="projects/rescue-drone.html">Autonomous search-and-rescue drone</a></h3>
+        <p class="when">Lead Software and Machine Learning Engineer, 4-person team. Apr 2026 to present</p>
         <ul>
-          <li>Leading ML development for an autonomous reconnaissance drone with a return-to-start mission profile, directing the team on perception stack design, model selection, and integration with flight control.</li>
-          <li>Specifying a dual-computer system architecture that isolates onboard ML inference from flight control, enabling real-time perception without compromising flight stability.</li>
-          <li>Architecting a modular, extensible codebase to support incremental capability upgrades, allowing new perception models and navigation behaviors to be integrated without refactoring core systems.</li>
-          <li>Scoping a multi-modal perception pipeline (RGB, IR, thermal) for object detection and obstacle avoidance, feeding into path planning for autonomous navigation and return-to-start.</li>
+          <li>Formed and lead a 4-person team building the autonomy software for a search-and-rescue UAS for GPS-degraded canopy environments, spanning state estimation and perception.</li>
+          <li>Built an error-state Kalman filter fusing GPS, barometer, magnetometer, and IMU for local position estimation, developed and tested in simulation; now developing visual-inertial odometry to fuse camera data into the filter for GPS dropout under canopy.</li>
+          <li>Built the team's simulation stack (Project AirSim on Unreal Engine 5) and a Python sensor bridge; designing the RGB and depth perception pipeline for a Raspberry Pi 5 under low-SWaP constraints.</li>
         </ul>
       </article>
       <article class="job">
         <h3><a href="projects/xfc-fuzzy-control.html">XFC AI/ML Coding Competition</a></h3>
         <p class="when">Machine Learning Engineer, 3-person team. Aug 2025 to Apr 2026</p>
         <ul>
-          <li>Developed an AI controller for a 2D asteroid game for the XFC 2026 (eXplainable Fuzzy Control) competition, combining imitation learning, RL, and fuzzy logic for interpretable real-time decision-making.</li>
-          <li>Experimented with hybrid Actor-Critic architectures embedding Takagi-Sugeno-Kang (TSK) fuzzy systems into policy networks; diagnosed representational depth limits in single-layer TSK actors and synchronization issues in fuzzy-critic configurations.</li>
-          <li>Redesigned DAgger and PPO training pipelines in PyTorch to focus on maneuverability, improving policy convergence in unseen game states.</li>
-          <li>Engineered a rule-based shooting mechanic using forward semicircular detection and firing-line intersection checks, decoupling firing from the learned policy to reduce action-space complexity.</li>
+          <li>Built a hybrid autonomous controller for a 2D asteroid game using reinforcement learning and fuzzy logic for the XFC 2026 national competition.</li>
+          <li>Redesigned the DAgger/PPO training pipeline in PyTorch after diagnosing limits in the fuzzy-critic architecture, improving policy convergence on unseen game states.</li>
         </ul>
       </article>
       <article class="job">
         <h3><a href="projects/learnneuralnet.html">LearnNeuralNet: neural network library from scratch</a></h3>
         <p class="when">Machine Learning Engineer, solo project. Mar 2026 to Apr 2026</p>
         <ul>
-          <li>Designed and published a modular neural network library to PyPI using only NumPy, exposing a Keras-style API for building, training, and serializing configurable deep learning models.</li>
-          <li>Architected an extensible OOP interface with abstract base classes for layers, activations, losses, and optimizers, supporting arbitrary network depth.</li>
-          <li>Derived forward and backward propagation from first principles, implementing vectorized activation gradients, Xavier/He initialization, and mini-batch gradient descent with momentum.</li>
-          <li>Built a training pipeline with loss tracking, <code>.npz</code> serialization, and CI/CD deployment to PyPI via GitHub Actions and Trusted Publisher.</li>
+          <li>Published a zero-dependency, NumPy-only deep learning library to PyPI with a Keras-style API for building, training, and serializing neural networks.</li>
+          <li>Derived forward and backward propagation from first principles, including vectorized gradients, Xavier/He initialization, and momentum-based SGD; automated releases with GitHub Actions.</li>
         </ul>
       </article>
     </div>
   </section>
   <section>
-    <h2>Skills</h2>
-    <dl class="facts">
-  <div><dt>Robotics and control</dt><dd>State estimation (error-state Kalman filter), stereo visual odometry, sensor fusion, reinforcement learning (PPO), imitation learning (DAgger), fuzzy control, OpenCV, Project AirSim, PX4 simulation</dd></div>
-  <div><dt>Programming</dt><dd>Python, C++, C</dd></div>
-  <div><dt>Frameworks and libraries</dt><dd>PyTorch, TensorFlow, Keras, scikit-learn, NumPy, Pandas, Matplotlib, Seaborn, SciPy (familiar)</dd></div>
-  <div><dt>Machine learning</dt><dd>Supervised learning, neural networks, CNNs, feature engineering, cross-validation, hyperparameter tuning</dd></div>
-  <div><dt>Tools</dt><dd>VS Code, WSL, GitHub, Jupyter Notebook, Claude Code, Valgrind, Docker (familiar), MySQL (familiar)</dd></div>
-  <div><dt>Interpersonal</dt><dd>Oral and written communication, teamwork, leadership</dd></div>
-</dl>
+    <h2>Experience</h2>
+    <article class="job">
+  <h3>Software Engineer Intern, Autar</h3>
+  <p class="when">Stealth-stage AI startup. Jun 2026 to Aug 2026</p>
+  <ul>
+    <li>Built Pattern Scout, a Python pipeline aggregating recurring signals across 1,000+ repositories to surface high-confidence candidates for engineering review.</li>
+    <li>Designed retrieval and evaluation experiments combining LLMs, embeddings, and hybrid search, reaching 83% LLM selection accuracy when the correct candidate was retrieved.</li>
+    <li>Integrated ClickHouse and a PostgreSQL-backed case queue, and delivered 51 passing unit tests with a green GitLab CI pipeline.</li>
+    <li>Built a fleet-management MVP with a centralized dashboard for multi-repository scan insights.</li>
+  </ul>
+</article>
   </section>
   <section>
     <h2>Education</h2>
     <div class="job">
       <h3>DigiPen Institute of Technology</h3>
-      <p class="when">Redmond, WA, USA. Aug 2023 to present</p>
-      <p>Bachelor of Science in Computer Science in Artificial Intelligence</p>
-      <dl class="facts">
-        <div><dt>Relevant coursework</dt><dd>Machine Learning 1 and 2, High-Level C++ OOP, Vector Calculus, Linear Algebra, Data Structures and Algorithms, Deep Learning</dd></div>
-        <div><dt>In progress</dt><dd>Computer Imaging, Data Science</dd></div>
-      </dl>
+      <p class="when">Redmond, WA, USA. Aug 2023 to Apr 2027</p>
+      <p>Bachelor of Science in Computer Science, Artificial Intelligence</p>
     </div>
   </section>
 </div>

@@ -292,9 +292,9 @@ td.meter i + i { margin-top: 3px; }
 .resume { display: grid; gap: var(--s-7); padding-bottom: var(--s-8); }
 .resume > section { border-top: 1px solid var(--line-strong); padding-top: var(--s-5); display: grid; gap: var(--s-5); }
 .resume h2 { font-size: var(--t-xl); }
-.resume .job { display: grid; gap: var(--s-3); }
-.resume .job + .job { margin-top: var(--s-7); }
-.resume .job ul { padding-left: 1.2em; display: grid; gap: var(--s-2); max-width: 72ch; }
+.job { display: grid; gap: var(--s-3); }
+.job + .job { margin-top: var(--s-7); }
+.job ul { padding-left: 1.2em; display: grid; gap: var(--s-2); max-width: 72ch; }
 .resume .when { color: var(--muted); font-size: var(--t-sm); }
 @media (min-width: 60rem) { .resume > section { grid-template-columns: 3fr 9fr; column-gap: var(--s-7); } }
 
