@@ -188,11 +188,12 @@ code, pre { font-family: var(--mono); font-size: 0.9em; }
 .lead-media img { width: 100%; height: 100%; object-fit: cover; }
 .lead .meta { font-size: var(--t-sm); color: var(--muted); }
 .lead.wide { background: var(--tint); border-radius: var(--r-lg); padding: clamp(1.5rem, 4vw, 3rem); }
+.lead-text { display: grid; gap: var(--s-4); align-content: center; }
+.lead h4 { margin: 0 0 var(--s-3); font-size: 1rem; line-height: 1.3; }
 @media (min-width: 56rem) {
-  .lead-projects { grid-template-columns: 7fr 5fr; }
-  .lead-projects > :nth-child(1) .lead-media { aspect-ratio: 16 / 9; }
-  .lead-projects > :nth-child(2) .lead-media { aspect-ratio: 25 / 19.7; }
-  .lead.wide { grid-column: 1 / -1; grid-template-columns: 5fr 7fr; column-gap: var(--s-7); }
+  .lead.wide { grid-template-columns: 4fr 7fr; column-gap: var(--s-7); }
+  .lead.wide .system { align-self: center; }
+  .lead.side { grid-template-columns: 7fr 5fr; column-gap: var(--s-7); }
 }
 
 .index { list-style: none; border-top: 1px solid var(--line-strong); }

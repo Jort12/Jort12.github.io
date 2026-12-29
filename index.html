@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Justin Ortega, machine learning engineer</title>
-<meta name="description" content="Portfolio of Justin Ortega, a computer science student at DigiPen who builds neural networks, reinforcement learning agents and explainable controllers.">
-<meta property="og:title" content="Justin Ortega, machine learning engineer">
-<meta property="og:description" content="Portfolio of Justin Ortega, a computer science student at DigiPen who builds neural networks, reinforcement learning agents and explainable controllers.">
+<title>Justin Ortega, robotics and autonomy</title>
+<meta name="description" content="Portfolio of Justin Ortega, an artificial intelligence student at DigiPen working on robotics: autonomous drones, learned control and perception.">
+<meta property="og:title" content="Justin Ortega, robotics and autonomy">
+<meta property="og:description" content="Portfolio of Justin Ortega, an artificial intelligence student at DigiPen working on robotics: autonomous drones, learned control and perception.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jort12.github.io/">
 <link rel="icon" href="images/icon.svg" type="image/svg+xml">
@@ -32,8 +32,8 @@
 <section class="hero">
   <div class="wrap">
     <div class="hero-copy">
-      <h1>I build machine learning you can look inside.</h1>
-      <p class="lede">I'm Justin Ortega, a computer science student specializing in machine learning at DigiPen Institute of Technology. I published a neural network library written from scratch, trained explainable game agents for an AI competition, and lead machine learning on an autonomous drone.</p>
+      <h1>I build autonomy for machines that fly.</h1>
+      <p class="lede">I'm Justin Ortega, a computer science student specializing in artificial intelligence at DigiPen Institute of Technology. I lead machine learning on an autonomous recon drone, and I train controllers that sense, decide and act in real time.</p>
       <div class="actions">
         <a class="btn primary" href="#projects">See projects</a>
         <a class="btn" href="Justin_Ortega_Resume.pdf">Download resume</a>
@@ -58,38 +58,40 @@
 
 <section class="section" id="projects">
   <div class="wrap">
-    <div class="section-head"><h2>Projects</h2></div>
+    <div class="section-head"><h2>Robotics and autonomy</h2></div>
     <div class="lead-projects">
-      <article class="lead">
-        <div class="lead-media"><img src="images/learnneuralnet.webp" width="1256" height="706" alt="LearnNeuralNet logo"></div>
-        <h3><a href="projects/learnneuralnet.html">LearnNeuralNet</a></h3>
-        <p>A neural network library built with only NumPy and published to PyPI. Keras-style API, hand-derived backpropagation.</p>
-        <p class="meta">Solo project, Mar to Apr 2026</p>
-      </article>
-      <article class="lead">
-        <div class="lead-media"><img src="images/kessler.webp" width="995" height="665" alt="Kessler simulation with a ship surrounded by asteroids"></div>
-        <h3><a href="projects/xfc-fuzzy-control.html">XFC fuzzy control agent</a></h3>
-        <p>An interpretable asteroid-game pilot trained with imitation learning, DAgger and PPO.</p>
-        <p class="meta">Team of three, Aug 2025 to Apr 2026</p>
-      </article>
       <article class="lead wide">
-        <div>
+        <div class="lead-text">
           <h3><a href="projects/recon-drone.html">Autonomous recon drone</a></h3>
-          <p class="meta">Team project, Apr 2026 to present</p>
+          <p>I lead machine learning for a drone that scouts an area and returns to where it started. Perception and flight control run on separate computers, so a slow model does not get in the way of stable flight.</p>
+          <p class="meta">Head ML Engineer, team project, Apr 2026 to present</p>
         </div>
-        <p>I lead machine learning for a drone that scouts and returns to its starting point. Perception runs on its own computer, so a slow model does not get in the way of stable flight.</p>
+  <div class="system">
+    <div><h4>Sensors</h4><ul><li>RGB camera</li><li>Infrared camera</li><li>Thermal camera</li></ul></div>
+    <div class="hot"><h4>Perception computer</h4><ul><li>Object detection</li><li>Obstacle avoidance</li><li>Path planning and return-to-start</li></ul></div>
+    <div><h4>Flight control computer</h4><ul><li>Stabilization</li><li>Follows the planned path</li></ul></div>
+  </div>
+      </article>
+      <article class="lead side">
+        <div class="lead-media"><img src="images/kessler.webp" width="995" height="665" alt="Kessler simulation with a ship surrounded by asteroids"></div>
+        <div class="lead-text">
+          <h3><a href="projects/xfc-fuzzy-control.html">XFC fuzzy control agent</a></h3>
+          <p>A learned pilot that avoids collisions and picks targets in real time, in simulation. We trained it with imitation learning, DAgger and PPO, on fuzzy rules a person can read.</p>
+          <p class="meta">ML Engineer, team of three, Aug 2025 to Apr 2026</p>
+        </div>
       </article>
     </div>
   </div>
 </section>
 
 <section class="wrap" aria-labelledby="more">
-  <div class="section-head"><h2 id="more">More work</h2></div>
+  <div class="section-head"><h2 id="more">Machine learning and software</h2></div>
   <ul class="index">
-<li><h3><a href="projects/image-classification.html">Image classification with CNNs</a></h3><p class="muted">One architecture across CIFAR-10, CIFAR-100 and Animals-10, plus a transfer learning test that lost to it.</p><p class="result">88% on CIFAR-10</p></li>
-<li><h3><a href="projects/movie-recommender.html">Movie recommender</a></h3><p class="muted">Three collaborative filtering methods written from scratch on MovieLens 100K.</p><p class="result">1.016 RMSE</p></li>
-<li><h3><a href="projects/solar-scavenger.html">Solar Scavenger</a></h3><p class="muted">A top-down space game built with a team in C, on a custom engine.</p><p class="result">Team-built game</p></li>
+<li><h3><a href="projects/learnneuralnet.html">LearnNeuralNet</a></h3><p class="muted">A neural network library built with only NumPy, with hand-derived backpropagation.</p><p class="result">Published on PyPI</p></li>
+<li><h3><a href="projects/image-classification.html">Image classification with CNNs</a></h3><p class="muted">Visual recognition: one network across CIFAR-10, CIFAR-100 and Animals-10, plus a transfer learning test that lost to it.</p><p class="result">88% on CIFAR-10</p></li>
 <li><h3><a href="projects/culib-linear-algebra.html">CuLibLinearAlg</a></h3><p class="muted">A templated C++17 linear algebra library, with CUDA kernels planned next.</p><p class="result">CPU backend complete</p></li>
+<li><h3><a href="projects/solar-scavenger.html">Solar Scavenger</a></h3><p class="muted">A top-down space game built with a team in C, on a custom engine.</p><p class="result">Team-built game</p></li>
+<li><h3><a href="projects/movie-recommender.html">Movie recommender</a></h3><p class="muted">Three collaborative filtering methods written from scratch on MovieLens 100K.</p><p class="result">1.016 RMSE</p></li>
 <li><h3><a href="projects/airbnb-prices.html">Airbnb price prediction</a></h3><p class="muted">Decision tree, random forest and AdaBoost on about 45,000 Los Angeles listings.</p><p class="result">$51.39 RMSE</p></li>
 <li><h3><a href="https://github.com/Jort12/Naive_Bayes_Proj" target="_blank" rel="noopener">Naive Bayes from scratch (GitHub)</a></h3><p class="muted">Gaussian Naive Bayes in NumPy, compared with scikit-learn on the Pima diabetes data.</p><p class="result">69.5% vs. 70.8% accuracy</p></li>
   </ul>
@@ -100,9 +102,9 @@
     <img src="images/justin-ortega.webp" width="660" height="825" alt="Justin Ortega in a white shirt and suspenders, in front of a tall green hedge" loading="lazy">
     <div class="about-copy">
       <h2>About me</h2>
-      <p>I like understanding a method well enough to build it myself. That is why I derived backpropagation by hand before leaning on PyTorch, and why I spent most of a year on controllers whose decisions you can read as rules.</p>
-      <p>My focus is autonomous systems and end-to-end machine learning, from first-principles implementation to deployment. I'm looking for applied machine learning or research-oriented roles building models for real-world tasks.</p>
-      <p>I'm studying for a Bachelor of Science in Computer Science in Machine Learning at DigiPen in Redmond, Washington.</p>
+      <p>I want to build robots that perceive the world and act in it on their own. I'm working toward that from both ends: a real autonomous drone with my team, and most of a year spent training controllers in simulation.</p>
+      <p>I also like understanding a method well enough to build it myself, so I wrote a neural network library from scratch. I'm looking for robotics and autonomy roles, in applied work or research.</p>
+      <p>I'm studying for a Bachelor of Science in Computer Science in Artificial Intelligence at DigiPen in Redmond, Washington.</p>
       <div class="actions"><a class="btn" href="resume.html">Read my full resume</a></div>
     </div>
   </div>
@@ -111,10 +113,11 @@
 <section class="wrap section" style="padding-top:0" aria-labelledby="skills">
   <div class="section-head"><h2 id="skills">Skills</h2></div>
   <dl class="facts">
+  <div><dt>Robotics and control</dt><dd>Reinforcement learning (PPO), imitation learning (DAgger), fuzzy control, perception pipeline design, AirSim, OpenCV</dd></div>
   <div><dt>Programming</dt><dd>Python, C++, C</dd></div>
-  <div><dt>Frameworks and libraries</dt><dd>PyTorch, TensorFlow, Keras, scikit-learn, NumPy, Pandas, Matplotlib, Seaborn, OpenCV, SciPy (familiar)</dd></div>
-  <div><dt>Machine learning</dt><dd>Supervised learning, reinforcement learning, fuzzy logic, neural networks, CNNs, feature engineering, cross-validation, hyperparameter tuning</dd></div>
-  <div><dt>Tools</dt><dd>VS Code, WSL, GitHub, Jupyter Notebook, Claude Code, AirSim, Valgrind, Docker (familiar), MySQL (familiar)</dd></div>
+  <div><dt>Frameworks and libraries</dt><dd>PyTorch, TensorFlow, Keras, scikit-learn, NumPy, Pandas, Matplotlib, Seaborn, SciPy (familiar)</dd></div>
+  <div><dt>Machine learning</dt><dd>Supervised learning, neural networks, CNNs, feature engineering, cross-validation, hyperparameter tuning</dd></div>
+  <div><dt>Tools</dt><dd>VS Code, WSL, GitHub, Jupyter Notebook, Claude Code, Valgrind, Docker (familiar), MySQL (familiar)</dd></div>
   <div><dt>Interpersonal</dt><dd>Oral and written communication, teamwork, leadership</dd></div>
 </dl>
 </section>
@@ -123,7 +126,7 @@
   <div class="wrap">
     <div>
       <h2>Get in touch</h2>
-      <p class="muted">Want to collaborate, talk machine learning, or discuss a role? Email is the fastest way to reach me.</p>
+      <p class="muted">Want to collaborate, talk robotics, or discuss a role? Email is the fastest way to reach me.</p>
     </div>
     <ul>
       <li><a href="mailto:ortegagolf@outlook.com">ortegagolf@outlook.com</a></li>

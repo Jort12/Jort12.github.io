@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Resume | Justin Ortega</title>
-<meta name="description" content="Resume of Justin Ortega: machine learning projects, skills and education.">
+<meta name="description" content="Resume of Justin Ortega: robotics, autonomy and machine learning projects, skills and education.">
 <meta property="og:title" content="Resume | Justin Ortega">
-<meta property="og:description" content="Resume of Justin Ortega: machine learning projects, skills and education.">
+<meta property="og:description" content="Resume of Justin Ortega: robotics, autonomy and machine learning projects, skills and education.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jort12.github.io/resume.html">
 <link rel="icon" href="images/icon.svg" type="image/svg+xml">
@@ -33,12 +33,11 @@
   <div class="wrap">
     <div class="proj-title">
       <h1>Resume</h1>
-      <p class="lede">Computer Science student specializing in Machine Learning at DigiPen Institute of Technology. Focused on autonomous systems and end-to-end ML development, from first-principles implementation to deployment.</p>
+      <p class="lede">Computer Science student specializing in Artificial Intelligence at DigiPen Institute of Technology. Focused on robotics and autonomous systems: perception, control, and the machine learning behind them.</p>
       <div class="actions"><a class="btn primary" href="Justin_Ortega_Resume.pdf">Download PDF</a></div>
     </div>
     <dl class="facts">
       <div><dt>Email</dt><dd><a href="mailto:ortegagolf@outlook.com">ortegagolf@outlook.com</a></dd></div>
-      <div><dt>Phone</dt><dd><a href="tel:+13233764345">+1 (323) 376-4345</a></dd></div>
       <div><dt>Online</dt><dd><a href="https://linkedin.com/in/justinort-machine-learning/" target="_blank" rel="noopener">LinkedIn</a>, <a href="https://github.com/Jort12" target="_blank" rel="noopener">GitHub</a></dd></div>
     </dl>
   </div>
@@ -52,13 +51,13 @@
     <h2>Projects</h2>
     <div>
       <article class="job">
-        <h3><a href="projects/learnneuralnet.html">LearnNeuralNet: neural network library from scratch</a></h3>
-        <p class="when">Machine Learning Engineer, solo project. Mar 2026 to Apr 2026</p>
+        <h3><a href="projects/recon-drone.html">Autonomous recon drone</a></h3>
+        <p class="when">Head Machine Learning Engineer, team project. Apr 2026 to present</p>
         <ul>
-          <li>Designed and published a modular neural network library to PyPI using only NumPy, exposing a Keras-style API for building, training, and serializing configurable deep learning models.</li>
-          <li>Architected an extensible OOP interface with abstract base classes for layers, activations, losses, and optimizers, supporting arbitrary network depth.</li>
-          <li>Derived forward and backward propagation from first principles, implementing vectorized activation gradients, Xavier/He initialization, and mini-batch gradient descent with momentum.</li>
-          <li>Built a training pipeline with loss tracking, <code>.npz</code> serialization, and CI/CD deployment to PyPI via GitHub Actions and Trusted Publisher.</li>
+          <li>Leading ML development for an autonomous reconnaissance drone with a return-to-start mission profile, directing the team on perception stack design, model selection, and integration with flight control.</li>
+          <li>Specifying a dual-computer system architecture that isolates onboard ML inference from flight control, enabling real-time perception without compromising flight stability.</li>
+          <li>Architecting a modular, extensible codebase to support incremental capability upgrades, allowing new perception models and navigation behaviors to be integrated without refactoring core systems.</li>
+          <li>Scoping a multi-modal perception pipeline (RGB, IR, thermal) for object detection and obstacle avoidance, feeding into path planning for autonomous navigation and return-to-start.</li>
         </ul>
       </article>
       <article class="job">
@@ -72,13 +71,13 @@
         </ul>
       </article>
       <article class="job">
-        <h3><a href="projects/recon-drone.html">Autonomous recon drone</a></h3>
-        <p class="when">Head Machine Learning Engineer, team project. Apr 2026 to present</p>
+        <h3><a href="projects/learnneuralnet.html">LearnNeuralNet: neural network library from scratch</a></h3>
+        <p class="when">Machine Learning Engineer, solo project. Mar 2026 to Apr 2026</p>
         <ul>
-          <li>Leading ML development for an autonomous reconnaissance drone with a return-to-start mission profile, directing the team on perception stack design, model selection, and integration with flight control.</li>
-          <li>Specifying a dual-computer system architecture that isolates onboard ML inference from flight control, enabling real-time perception without compromising flight stability.</li>
-          <li>Architecting a modular, extensible codebase to support incremental capability upgrades, allowing new perception models and navigation behaviors to be integrated without refactoring core systems.</li>
-          <li>Scoping a multi-modal perception pipeline (RGB, IR, thermal) for object detection and obstacle avoidance, feeding into path planning for autonomous navigation and return-to-start.</li>
+          <li>Designed and published a modular neural network library to PyPI using only NumPy, exposing a Keras-style API for building, training, and serializing configurable deep learning models.</li>
+          <li>Architected an extensible OOP interface with abstract base classes for layers, activations, losses, and optimizers, supporting arbitrary network depth.</li>
+          <li>Derived forward and backward propagation from first principles, implementing vectorized activation gradients, Xavier/He initialization, and mini-batch gradient descent with momentum.</li>
+          <li>Built a training pipeline with loss tracking, <code>.npz</code> serialization, and CI/CD deployment to PyPI via GitHub Actions and Trusted Publisher.</li>
         </ul>
       </article>
     </div>
@@ -86,10 +85,11 @@
   <section>
     <h2>Skills</h2>
     <dl class="facts">
+  <div><dt>Robotics and control</dt><dd>Reinforcement learning (PPO), imitation learning (DAgger), fuzzy control, perception pipeline design, AirSim, OpenCV</dd></div>
   <div><dt>Programming</dt><dd>Python, C++, C</dd></div>
-  <div><dt>Frameworks and libraries</dt><dd>PyTorch, TensorFlow, Keras, scikit-learn, NumPy, Pandas, Matplotlib, Seaborn, OpenCV, SciPy (familiar)</dd></div>
-  <div><dt>Machine learning</dt><dd>Supervised learning, reinforcement learning, fuzzy logic, neural networks, CNNs, feature engineering, cross-validation, hyperparameter tuning</dd></div>
-  <div><dt>Tools</dt><dd>VS Code, WSL, GitHub, Jupyter Notebook, Claude Code, AirSim, Valgrind, Docker (familiar), MySQL (familiar)</dd></div>
+  <div><dt>Frameworks and libraries</dt><dd>PyTorch, TensorFlow, Keras, scikit-learn, NumPy, Pandas, Matplotlib, Seaborn, SciPy (familiar)</dd></div>
+  <div><dt>Machine learning</dt><dd>Supervised learning, neural networks, CNNs, feature engineering, cross-validation, hyperparameter tuning</dd></div>
+  <div><dt>Tools</dt><dd>VS Code, WSL, GitHub, Jupyter Notebook, Claude Code, Valgrind, Docker (familiar), MySQL (familiar)</dd></div>
   <div><dt>Interpersonal</dt><dd>Oral and written communication, teamwork, leadership</dd></div>
 </dl>
   </section>
@@ -98,7 +98,7 @@
     <div class="job">
       <h3>DigiPen Institute of Technology</h3>
       <p class="when">Redmond, WA, USA. Aug 2023 to present</p>
-      <p>Bachelor of Science in Computer Science in Machine Learning</p>
+      <p>Bachelor of Science in Computer Science in Artificial Intelligence</p>
       <dl class="facts">
         <div><dt>Relevant coursework</dt><dd>Machine Learning 1 and 2, High-Level C++ OOP, Vector Calculus, Linear Algebra, Data Structures and Algorithms, Deep Learning</dd></div>
         <div><dt>In progress</dt><dd>Computer Imaging, Data Science</dd></div>
@@ -111,7 +111,7 @@
   <div class="wrap">
     <div>
       <h2>Get in touch</h2>
-      <p class="muted">Want to collaborate, talk machine learning, or discuss a role? Email is the fastest way to reach me.</p>
+      <p class="muted">Want to collaborate, talk robotics, or discuss a role? Email is the fastest way to reach me.</p>
     </div>
     <ul>
       <li><a href="mailto:ortegagolf@outlook.com">ortegagolf@outlook.com</a></li>
