@@ -9,6 +9,7 @@
 <meta property="og:description" content="Predicting nightly prices for Los Angeles listings with three tree-based models.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jort12.github.io/projects/airbnb-prices.html">
+<link rel="canonical" href="https://jort12.github.io/projects/airbnb-prices.html">
 <link rel="icon" href="../images/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,10 +20,10 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head">
   <nav class="wrap" aria-label="Main">
-    <a class="name" href="../index.html">Justin Ortega</a>
+    <a class="name" href="../">Justin Ortega</a>
     <ul>
-      <li><a href="../index.html#projects">Projects</a></li>
-      <li><a href="../index.html#about">About</a></li>
+      <li><a href="../#projects">Projects</a></li>
+      <li><a href="../#about">About</a></li>
       <li><a href="../resume.html">Resume</a></li>
       <li><a href="https://github.com/Jort12" target="_blank" rel="noopener">GitHub</a></li>
     </ul>
@@ -49,7 +50,7 @@
 </tbody></table></div><p class="muted">An unpruned decision tree scored $52.12. The forest and AdaBoost were tuned over 100 candidates with 5-fold cross-validation.</p></section><section class="block split"><h2>Outliers were the real problem</h2><div class="prose"><p>Prices ran up to about $56,000 a night against a mean near $298. With those rows included, error sat between $600 and $1,000. Limiting the problem to listings at or under $300 brought it to around $50. The trade-off is that the model says nothing about luxury listings.</p></div></section><section class="block split"><h2>Four features were enough</h2><div class="prose"><p>Feature importance pointed to capacity: guests, beds, bedrooms and bathrooms. Dropping neighborhood, property type and other noisy categories reduced overfitting and made pruning much faster.</p></div></section><section class="block split"><h2>What I would change</h2><div class="prose"><p>I filled missing review scores with the average, but a listing with no reviews has no score. It needs its own flag. I would also train a separate model per property type, since a studio and a four-bedroom house are priced differently.</p></div></section>
 </div>
 <nav class="next" aria-label="More projects"><div class="wrap">
-  <a href="../index.html#projects">All projects</a>
+  <a href="../#projects">All projects</a>
   <a href="recon-drone.html">Next: Autonomous recon drone</a>
 </div></nav>
 </main>

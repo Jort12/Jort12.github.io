@@ -9,6 +9,7 @@
 <meta property="og:description" content="Three collaborative filtering methods, written without a recommender library and compared on MovieLens 100K, where 95% of the ratings are missing.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jort12.github.io/projects/movie-recommender.html">
+<link rel="canonical" href="https://jort12.github.io/projects/movie-recommender.html">
 <link rel="icon" href="../images/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,10 +20,10 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head">
   <nav class="wrap" aria-label="Main">
-    <a class="name" href="../index.html">Justin Ortega</a>
+    <a class="name" href="../">Justin Ortega</a>
     <ul>
-      <li><a href="../index.html#projects">Projects</a></li>
-      <li><a href="../index.html#about">About</a></li>
+      <li><a href="../#projects">Projects</a></li>
+      <li><a href="../#about">About</a></li>
       <li><a href="../resume.html">Resume</a></li>
       <li><a href="https://github.com/Jort12" target="_blank" rel="noopener">GitHub</a></li>
     </ul>
@@ -50,7 +51,7 @@
 </tbody></table></div></section><section class="block split"><h2>Clustering made it worse</h2><div class="prose"><p>Grouping users by taste first should give better neighbors. It gave worse ones. To cluster at all, I filled each user's missing ratings with their average, which made about 95% of every user's data a single number. K-means ended up grouping people by how generous they are, not by what they like.</p></div></section><section class="block split"><h2>Fewer factors won</h2><div class="prose"><p>Matrix factorization was best at 10 latent factors and got worse beyond 20. At 100 factors, the model was memorizing the filled-in averages. It is also the fastest at prediction time, since each rating is one dot product.</p></div></section><section class="block split"><h2>Rest of the system</h2><div class="prose"><p>The project also includes a knowledge-based recommender that filters by genre, year, rating and runtime, which helps new users with no history. A hybrid blends the two and leans on collaborative filtering as a user rates more films.</p></div></section>
 </div>
 <nav class="next" aria-label="More projects"><div class="wrap">
-  <a href="../index.html#projects">All projects</a>
+  <a href="../#projects">All projects</a>
   <a href="airbnb-prices.html">Next: Airbnb price prediction</a>
 </div></nav>
 </main>
