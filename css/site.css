@@ -163,6 +163,12 @@ code, pre { font-family: var(--mono); font-size: 0.9em; }
   .fuzzy-foot { grid-column: 1 / -1; }
 }
 
+.track { display: block; width: 100%; height: auto; max-height: 34rem; padding: var(--s-4); }
+.track-foot { display: grid; gap: var(--s-4); padding: var(--s-5); border-top: 1px solid var(--fig-line); }
+.track-foot figcaption { color: var(--fig-muted); max-width: var(--measure); }
+.track-key { list-style: none; display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); font-size: var(--t-sm); }
+.track-key span { display: inline-block; width: 0.75rem; height: 0.75rem; margin-right: var(--s-2); border-radius: 2px; }
+
 .net-demo { display: grid; }
 .net-demo canvas { aspect-ratio: 1; }
 .net-side { padding: var(--s-5); display: grid; gap: var(--s-5); align-content: space-between; }
