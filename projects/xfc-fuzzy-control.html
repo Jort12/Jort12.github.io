@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XFC fuzzy control agent | Justin Ortega</title>
+<meta name="description" content="An AI pilot for Kessler, a 2D asteroid simulation, built for the 2026 XFC explainable fuzzy AI competition.">
+<meta property="og:title" content="XFC fuzzy control agent | Justin Ortega">
+<meta property="og:description" content="An AI pilot for Kessler, a 2D asteroid simulation, built for the 2026 XFC explainable fuzzy AI competition.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jort12.github.io/projects/xfc-fuzzy-control.html">
+<link rel="icon" href="../images/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&amp;family=JetBrains+Mono&amp;display=swap">
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <nav class="wrap" aria-label="Main">
+    <a class="name" href="../index.html">Justin Ortega</a>
+    <ul>
+      <li><a href="../index.html#projects">Projects</a></li>
+      <li><a href="../index.html#about">About</a></li>
+      <li><a href="../resume.html">Resume</a></li>
+      <li><a href="https://github.com/Jort12" target="_blank" rel="noopener">GitHub</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="main">
+<div class="proj-head"><div class="wrap">
+  <div class="proj-title">
+    <h1>XFC fuzzy control agent</h1>
+    <p class="lede">An AI pilot for Kessler, a 2D asteroid simulation, built for the 2026 XFC explainable fuzzy AI competition. It has to fly well and still explain itself.</p>
+    <div class="actions"><a class="btn primary" href="https://github.com/Jort12/Fuzzy-Comp" target="_blank" rel="noopener">View on GitHub</a>
+</div>
+  </div>
+  <dl class="facts">
+<div><dt>Role</dt><dd>Machine Learning Engineer, 3-person team</dd></div>
+<div><dt>Dates</dt><dd>Aug 2025 to Apr 2026</dd></div>
+<div><dt>Built with</dt><dd>Python, PyTorch, Kessler</dd></div>
+  </dl>
+</div></div>
+<div class="wrap proj-body">
+<section class="block">
+  <h2>What explainable means here</h2>
+  <p>A fuzzy controller describes the world in overlapping words like near and closing. Each rule fires a little or a lot, and the action is their weighted average. When the ship backs away, you can point at the rule that did it.</p>
+  <figure class="fig" data-fuzzy>
+  <canvas class="fuzzy-arena" role="img" aria-label="Simulation of a small ship that turns toward, backs away from and shoots at drifting asteroids"></canvas>
+  <div class="fuzzy-read">
+    <div class="fuzzy-plots">
+      <div data-gap><p class="fuzzy-label"><span>Distance to threat</span><output aria-live="off"></output></p></div>
+      <div data-speed><p class="fuzzy-label"><span>Closing speed</span><output aria-live="off"></output></p></div>
+    </div>
+    <ul class="rules" aria-label="Rules, with how strongly each is firing"></ul>
+    <div class="fuzzy-foot">
+      <figcaption>A six-rule demo I wrote for this page. The competition networks use the same idea with learned curves and more inputs.</figcaption>
+      <button class="btn" type="button">Pause</button>
+    </div>
+  </div>
+</figure>
+</section>
+<section class="block">
+  <h2>How we trained it</h2>
+  <ol class="flow">
+    <li><h3>Imitate an expert</h3><p>A Takagi-Sugeno network in PyTorch learns from demonstrations. Its Gaussian membership curves have trainable centers and widths.</p></li>
+    <li><h3>Correct it with DAgger</h3><p>The student flies, the hand-written expert labels what it should have done, and we retrain on the states the student really visits.</p></li>
+    <li><h3>Fine-tune with PPO</h3><p>The fuzzy network becomes a stochastic policy and improves through play, on a curriculum of harder and harder scenarios.</p></li>
+  </ol>
+</section>
+<section class="block split"><h2>What I worked on</h2><div class="prose"><ul>
+<li>Tested hybrid actor-critic designs that embed TSK fuzzy systems in the policy. I traced their weaknesses to the limited depth of single-layer TSK actors and to fuzzy critics falling out of sync.</li>
+<li>Redesigned the DAgger and PPO pipelines around maneuverability, which improved convergence in game states the policy had not seen.</li>
+<li>Took shooting away from the learned policy. A rule checks a forward semicircle and whether a rock crosses the firing line, so the network has fewer actions to learn.</li>
+</ul></div></section><section class="block split"><h2>What the last curriculum stage changed</h2><div class="prose">
+<div class="scroll" tabindex="0" role="region" aria-label="Asteroids hit per scenario"><table><caption>Asteroids hit per scenario, best checkpoint of each stage</caption>
+<thead><tr><th scope="col">Scenario</th><th scope="col"><span class="key"></span>Foundation</th><th scope="col"><span class="key on"></span>Full</th><td></td></tr></thead><tbody>
+<tr><th scope="row">Stock</th><td>38</td><td>38</td><td class="meter" aria-hidden="true"><i style="--v:0.266"></i><i class="on" style="--v:0.266"></i></td></tr>
+<tr><th scope="row">Donut ring</th><td>79</td><td>74</td><td class="meter" aria-hidden="true"><i style="--v:0.552"></i><i class="on" style="--v:0.517"></i></td></tr>
+<tr><th scope="row">Vertical wall</th><td>19</td><td>20</td><td class="meter" aria-hidden="true"><i style="--v:0.133"></i><i class="on" style="--v:0.140"></i></td></tr>
+<tr><th scope="row">Spiral arms</th><td>18</td><td>21</td><td class="meter" aria-hidden="true"><i style="--v:0.126"></i><i class="on" style="--v:0.147"></i></td></tr>
+<tr><th scope="row">Crossing lanes</th><td>69</td><td>143</td><td class="meter" aria-hidden="true"><i style="--v:0.483"></i><i class="on" style="--v:1.000"></i></td></tr>
+<tr><th scope="row">Asteroid rain</th><td>8</td><td>8</td><td class="meter" aria-hidden="true"><i style="--v:0.056"></i><i class="on" style="--v:0.056"></i></td></tr>
+<tr><th scope="row">Four corner</th><td>38</td><td>40</td><td class="meter" aria-hidden="true"><i style="--v:0.266"></i><i class="on" style="--v:0.280"></i></td></tr>
+<tr><th scope="row">Sniper practice</th><td>18</td><td>19</td><td class="meter" aria-hidden="true"><i style="--v:0.126"></i><i class="on" style="--v:0.133"></i></td></tr>
+<tr class="best"><th scope="row">Total</th><td>287</td><td>363</td><td></td></tr>
+</tbody></table></div>
+<p>Training on the full scenario set raised total hits by 26%, with 24 deaths against 23. Nearly all of the gain came from one scenario, crossing lanes. Asteroid rain did not move, and it is still the weak spot.</p>
+</div></section><figure><div class="shot"><img src="../images/kessler.webp" width="995" height="665" alt="Kessler simulation window with a ship firing at one of ten asteroids"></div><figcaption class="caption">Kessler, the open-source simulator from Thales Group that the competition runs on.</figcaption></figure>
+</div>
+<nav class="next" aria-label="More projects"><div class="wrap">
+  <a href="../index.html#projects">All projects</a>
+  <a href="recon-drone.html">Next: Autonomous recon drone</a>
+</div></nav>
+</main>
+<footer class="site-foot" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Get in touch</h2>
+      <p class="muted">Want to collaborate, talk machine learning, or discuss a role? Email is the fastest way to reach me.</p>
+    </div>
+    <ul>
+      <li><a href="mailto:ortegagolf@outlook.com">ortegagolf@outlook.com</a></li>
+      <li><a href="https://linkedin.com/in/justinort-machine-learning/" target="_blank" rel="noopener">LinkedIn: justinort-machine-learning</a></li>
+      <li><a href="https://github.com/Jort12" target="_blank" rel="noopener">GitHub: Jort12</a></li>
+      <li><a href="../Justin_Ortega_Resume.pdf">Resume (PDF)</a></li>
+    </ul>
+  </div>
+</footer>
+<script src="../js/fuzzy.js" defer></script>
+</body>
+</html>

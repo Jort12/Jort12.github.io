@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Autonomous recon drone | Justin Ortega</title>
+<meta name="description" content="A drone that scouts an area on its own and returns to where it started.">
+<meta property="og:title" content="Autonomous recon drone | Justin Ortega">
+<meta property="og:description" content="A drone that scouts an area on its own and returns to where it started.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jort12.github.io/projects/recon-drone.html">
+<link rel="icon" href="../images/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&amp;family=JetBrains+Mono&amp;display=swap">
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <nav class="wrap" aria-label="Main">
+    <a class="name" href="../index.html">Justin Ortega</a>
+    <ul>
+      <li><a href="../index.html#projects">Projects</a></li>
+      <li><a href="../index.html#about">About</a></li>
+      <li><a href="../resume.html">Resume</a></li>
+      <li><a href="https://github.com/Jort12" target="_blank" rel="noopener">GitHub</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="main">
+<div class="proj-head"><div class="wrap">
+  <div class="proj-title">
+    <h1>Autonomous recon drone</h1>
+    <p class="lede">A drone that scouts an area on its own and returns to where it started. I lead machine learning: what it sees with, which models it runs, and how they connect to flight control.</p>
+
+  </div>
+  <dl class="facts">
+<div><dt>Role</dt><dd>Head Machine Learning Engineer, team project</dd></div>
+<div><dt>Dates</dt><dd>Apr 2026 to present</dd></div>
+<div><dt>Status</dt><dd>In development, simulation first</dd></div>
+<div><dt>Built with</dt><dd>Python, AirSim, OpenCV</dd></div>
+  </dl>
+</div></div>
+<div class="wrap proj-body">
+<section class="block">
+  <h2>Two computers, one job each</h2>
+  <p>Perception models are slow and unpredictable. Flight control can be neither. We keep them on separate computers, so a stalled detector should cost the drone some awareness, not its balance.</p>
+  <div class="system">
+    <div><h3>Sensors</h3><ul><li>RGB camera</li><li>Infrared camera</li><li>Thermal camera</li></ul></div>
+    <div class="hot"><h3>Perception computer</h3><ul><li>Object detection</li><li>Obstacle avoidance</li><li>Path planning and return-to-start</li></ul></div>
+    <div><h3>Flight control computer</h3><ul><li>Stabilization</li><li>Follows the planned path</li></ul></div>
+  </div>
+</section>
+<section class="block split"><h2>My role</h2><div class="prose"><ul>
+<li>Direct the team on perception stack design, model selection and integration with flight control.</li>
+<li>Specify the dual-computer architecture that isolates onboard inference from flight control.</li>
+<li>Design the codebase in modules, so a new perception model or navigation behavior can be added without refactoring the core.</li>
+<li>Scope the perception pipeline across RGB, infrared and thermal for detection and obstacle avoidance.</li>
+</ul></div></section><section class="block split"><h2>Where it stands</h2><div class="prose"><p>We are developing in simulation before anything flies. The code is private for now. If you want to hear more, <a href="mailto:ortegagolf@outlook.com">email me</a>.</p></div></section>
+</div>
+<nav class="next" aria-label="More projects"><div class="wrap">
+  <a href="../index.html#projects">All projects</a>
+  <a href="image-classification.html">Next: Image classification with CNNs</a>
+</div></nav>
+</main>
+<footer class="site-foot" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Get in touch</h2>
+      <p class="muted">Want to collaborate, talk machine learning, or discuss a role? Email is the fastest way to reach me.</p>
+    </div>
+    <ul>
+      <li><a href="mailto:ortegagolf@outlook.com">ortegagolf@outlook.com</a></li>
+      <li><a href="https://linkedin.com/in/justinort-machine-learning/" target="_blank" rel="noopener">LinkedIn: justinort-machine-learning</a></li>
+      <li><a href="https://github.com/Jort12" target="_blank" rel="noopener">GitHub: Jort12</a></li>
+      <li><a href="../Justin_Ortega_Resume.pdf">Resume (PDF)</a></li>
+    </ul>
+  </div>
+</footer>
+
+</body>
+</html>

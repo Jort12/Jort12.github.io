@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LearnNeuralNet | Justin Ortega</title>
+<meta name="description" content="A neural network library written from scratch in NumPy, for people who want to see what TensorFlow and PyTorch hide.">
+<meta property="og:title" content="LearnNeuralNet | Justin Ortega">
+<meta property="og:description" content="A neural network library written from scratch in NumPy, for people who want to see what TensorFlow and PyTorch hide.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jort12.github.io/projects/learnneuralnet.html">
+<link rel="icon" href="../images/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&amp;family=JetBrains+Mono&amp;display=swap">
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <nav class="wrap" aria-label="Main">
+    <a class="name" href="../index.html">Justin Ortega</a>
+    <ul>
+      <li><a href="../index.html#projects">Projects</a></li>
+      <li><a href="../index.html#about">About</a></li>
+      <li><a href="../resume.html">Resume</a></li>
+      <li><a href="https://github.com/Jort12" target="_blank" rel="noopener">GitHub</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="main">
+<div class="proj-head"><div class="wrap">
+  <div class="proj-title">
+    <h1>LearnNeuralNet</h1>
+    <p class="lede">A neural network library written from scratch in NumPy, for people who want to see what TensorFlow and PyTorch hide. It installs with pip and reads like Keras.</p>
+    <div class="actions"><a class="btn primary" href="https://github.com/Jort12/LearnNeuralNet" target="_blank" rel="noopener">View on GitHub</a>
+<a class="btn" href="https://pypi.org/project/LearnNeuralNet/" target="_blank" rel="noopener">View on PyPI</a>
+</div>
+  </div>
+  <dl class="facts">
+<div><dt>Role</dt><dd>Machine Learning Engineer, solo project</dd></div>
+<div><dt>Dates</dt><dd>Mar 2026 to Apr 2026</dd></div>
+<div><dt>Built with</dt><dd>Python, NumPy, GitHub Actions</dd></div>
+<div><dt>Install</dt><dd><code>pip install LearnNeuralNet</code></dd></div>
+  </dl>
+</div></div>
+<div class="wrap proj-body">
+<section class="block">
+  <h2>Watch backpropagation work</h2>
+  <figure class="fig net-demo" data-net>
+    <canvas role="img" aria-label="Scatter plot of two classes, shaded by the class the network predicts at each point"></canvas>
+    <div class="net-side">
+      <div>
+        <p data-status>Not trained yet</p>
+        <svg viewBox="0 0 280 104" role="img" aria-label="Training loss by epoch"><path d="M0 100H280" stroke="var(--fig-line)"/><path data-loss fill="none" stroke="var(--fig-ink)" stroke-width="2"/></svg>
+      </div>
+      <div class="net-controls">
+        <label>Dataset <select><option value="moons">Two moons</option><option value="rings">Rings</option><option value="xor">XOR</option></select></label>
+        <button class="btn" type="button" data-go>Train</button>
+        <button class="btn" type="button" data-reset>Reset weights</button>
+      </div>
+      <figcaption class="muted">A network with two hidden layers of 8 ReLU units, training in your browser. I rewrote the library's approach in JavaScript for this page: forward pass, backpropagation, and mini-batch SGD with momentum.</figcaption>
+    </div>
+  </figure>
+</section>
+<section class="block split"><h2>The API</h2><div class="prose"><p>If you have used Keras, you already know how to use it. Add layers, compile, fit, predict, save.</p>
+<pre class="code" tabindex="0"><code>from nn import Sequential, Dense
+
+model = Sequential()
+model.add(Dense(64, activation='relu'))
+model.add(Dense(32, activation='relu'))
+model.add(Dense(1, activation='sigmoid'))
+
+model.compile(loss='bce', lr=0.01, momentum=0.9)
+history = model.fit(X_train, y_train, epochs=100, batch_size=32)
+
+model.save('my_model.npz')
+loaded = Sequential.load('my_model.npz')</code></pre></div></section><section class="block split"><h2>How it is built</h2><div class="prose"><p>Layers, activations, losses and optimizers each have a base class that defines a small contract. A layer knows how to run forward, how to pass gradients back, and which parameters it owns. The model just walks the list, so depth is up to you.</p>
+<ul>
+<li><strong>Dense layers</strong> build their weights on the first forward pass, once the input size is known.</li>
+<li><strong>Activations and losses</strong> live in string registries, so <code>'relu'</code> and <code>'bce'</code> resolve to classes, and a typo lists the valid options.</li>
+<li><strong>Saved models</strong> are a single <code>.npz</code> file holding the architecture, the training config and every weight.</li>
+</ul></div></section><section class="block split"><h2>What ships today</h2><div class="prose"><dl class="facts">
+<div><dt>Layers</dt><dd>Dense</dd></div>
+<div><dt>Activations</dt><dd>ReLU, sigmoid, linear</dd></div>
+<div><dt>Losses</dt><dd>Mean squared error, binary cross-entropy</dd></div>
+<div><dt>Optimizer</dt><dd>SGD with optional momentum, mini-batch or full-batch</dd></div>
+<div><dt>Initialization</dt><dd>Xavier and He</dd></div>
+<div><dt>Release</dt><dd>Version 0.1.0, deployed to PyPI by GitHub Actions through Trusted Publisher</dd></div>
+</dl>
+<p>Next on the list: softmax with categorical cross-entropy, tanh, Adam and dropout.</p></div></section>
+</div>
+<nav class="next" aria-label="More projects"><div class="wrap">
+  <a href="../index.html#projects">All projects</a>
+  <a href="xfc-fuzzy-control.html">Next: XFC fuzzy control agent</a>
+</div></nav>
+</main>
+<footer class="site-foot" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Get in touch</h2>
+      <p class="muted">Want to collaborate, talk machine learning, or discuss a role? Email is the fastest way to reach me.</p>
+    </div>
+    <ul>
+      <li><a href="mailto:ortegagolf@outlook.com">ortegagolf@outlook.com</a></li>
+      <li><a href="https://linkedin.com/in/justinort-machine-learning/" target="_blank" rel="noopener">LinkedIn: justinort-machine-learning</a></li>
+      <li><a href="https://github.com/Jort12" target="_blank" rel="noopener">GitHub: Jort12</a></li>
+      <li><a href="../Justin_Ortega_Resume.pdf">Resume (PDF)</a></li>
+    </ul>
+  </div>
+</footer>
+<script src="../js/net.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CuLibLinearAlg | Justin Ortega</title>
+<meta name="description" content="A linear algebra library in C++17, built to learn what happens between a matrix multiply and the hardware.">
+<meta property="og:title" content="CuLibLinearAlg | Justin Ortega">
+<meta property="og:description" content="A linear algebra library in C++17, built to learn what happens between a matrix multiply and the hardware.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jort12.github.io/projects/culib-linear-algebra.html">
+<link rel="icon" href="../images/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&amp;family=JetBrains+Mono&amp;display=swap">
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <nav class="wrap" aria-label="Main">
+    <a class="name" href="../index.html">Justin Ortega</a>
+    <ul>
+      <li><a href="../index.html#projects">Projects</a></li>
+      <li><a href="../index.html#about">About</a></li>
+      <li><a href="../resume.html">Resume</a></li>
+      <li><a href="https://github.com/Jort12" target="_blank" rel="noopener">GitHub</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="main">
+<div class="proj-head"><div class="wrap">
+  <div class="proj-title">
+    <h1>CuLibLinearAlg</h1>
+    <p class="lede">A linear algebra library in C++17, built to learn what happens between a matrix multiply and the hardware. The CPU version works today, and CUDA is next.</p>
+    <div class="actions"><a class="btn primary" href="https://github.com/Jort12/CuLibLinearAlg" target="_blank" rel="noopener">View on GitHub</a>
+</div>
+  </div>
+  <dl class="facts">
+<div><dt>Role</dt><dd>Solo project</dd></div>
+<div><dt>Built with</dt><dd>C++17, CMake, GitHub Actions</dd></div>
+<div><dt>License</dt><dd>MIT</dd></div>
+  </dl>
+</div></div>
+<div class="wrap proj-body">
+<section class="block split"><h2>What works</h2><div class="prose"><p>A templated <code>Matrix&lt;T&gt;</code> with contiguous row-major storage, and six operations as free functions for <code>float</code> and <code>double</code>. Each checks its dimensions and throws a clear error when they do not match.</p>
+<pre class="code" tabindex="0"><code>Matrix&lt;T&gt; matmul(const Matrix&lt;T&gt;&amp; a, const Matrix&lt;T&gt;&amp; b);
+Matrix&lt;T&gt; gemv(const Matrix&lt;T&gt;&amp; a, const Matrix&lt;T&gt;&amp; x);
+Matrix&lt;T&gt; add(const Matrix&lt;T&gt;&amp; a, const Matrix&lt;T&gt;&amp; b);
+Matrix&lt;T&gt; scale(const Matrix&lt;T&gt;&amp; a, const T&amp; alpha);
+Matrix&lt;T&gt; hadamard(const Matrix&lt;T&gt;&amp; a, const Matrix&lt;T&gt;&amp; b);
+Matrix&lt;T&gt; transpose(const Matrix&lt;T&gt;&amp; a);</code></pre></div></section><section class="block"><h2>Roadmap</h2><ol class="flow">
+<li><h3>CPU backend</h3><p><strong>Done.</strong> Matrix storage and all six operations, with a CMake build and continuous integration.</p></li>
+<li><h3>CUDA kernels</h3><p><strong>Next.</strong> The build has an opt-in CUDA target. The kernels for the same six operations are still to be written.</p></li>
+<li><h3>Benchmarks against cuBLAS</h3><p><strong>Planned.</strong> Tune the kernels and measure how far they are from NVIDIA's own library.</p></li>
+</ol></section><section class="block split"><h2>Build it</h2><div class="prose"><pre class="code" tabindex="0"><code>cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build --config Release
+ctest --test-dir build --output-on-failure -C Release</code></pre></div></section>
+</div>
+<nav class="next" aria-label="More projects"><div class="wrap">
+  <a href="../index.html#projects">All projects</a>
+  <a href="airbnb-prices.html">Next: Airbnb price prediction</a>
+</div></nav>
+</main>
+<footer class="site-foot" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Get in touch</h2>
+      <p class="muted">Want to collaborate, talk machine learning, or discuss a role? Email is the fastest way to reach me.</p>
+    </div>
+    <ul>
+      <li><a href="mailto:ortegagolf@outlook.com">ortegagolf@outlook.com</a></li>
+      <li><a href="https://linkedin.com/in/justinort-machine-learning/" target="_blank" rel="noopener">LinkedIn: justinort-machine-learning</a></li>
+      <li><a href="https://github.com/Jort12" target="_blank" rel="noopener">GitHub: Jort12</a></li>
+      <li><a href="../Justin_Ortega_Resume.pdf">Resume (PDF)</a></li>
+    </ul>
+  </div>
+</footer>
+
+</body>
+</html>

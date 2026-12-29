@@ -1,271 +1,138 @@
-<!DOCTYPE HTML>
-<!--
-	Solid State by HTML5 UP
-	html5up.net | @ajlkn
-	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
--->
-<html>
-	<head>
-		<title>Justin Ortega</title>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-		<link rel="stylesheet" href="assets/css/main.css" />
-		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
-	</head>
-	<body class="is-preload">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Justin Ortega, machine learning engineer</title>
+<meta name="description" content="Portfolio of Justin Ortega, a computer science student at DigiPen who builds neural networks, reinforcement learning agents and explainable controllers.">
+<meta property="og:title" content="Justin Ortega, machine learning engineer">
+<meta property="og:description" content="Portfolio of Justin Ortega, a computer science student at DigiPen who builds neural networks, reinforcement learning agents and explainable controllers.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jort12.github.io/">
+<link rel="icon" href="images/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&amp;family=JetBrains+Mono&amp;display=swap">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <nav class="wrap" aria-label="Main">
+    <a class="name" href="index.html" aria-current="page">Justin Ortega</a>
+    <ul>
+      <li><a href="index.html#projects">Projects</a></li>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="resume.html">Resume</a></li>
+      <li><a href="https://github.com/Jort12" target="_blank" rel="noopener">GitHub</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="main">
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-copy">
+      <h1>I build machine learning you can look inside.</h1>
+      <p class="lede">I'm Justin Ortega, a computer science student specializing in machine learning at DigiPen Institute of Technology. I published a neural network library written from scratch, trained explainable game agents for an AI competition, and lead machine learning on an autonomous drone.</p>
+      <div class="actions">
+        <a class="btn primary" href="#projects">See projects</a>
+        <a class="btn" href="Justin_Ortega_Resume.pdf">Download resume</a>
+      </div>
+    </div>
+    <figure class="fig" data-fuzzy>
+  <canvas class="fuzzy-arena" role="img" aria-label="Simulation of a small ship that turns toward, backs away from and shoots at drifting asteroids"></canvas>
+  <div class="fuzzy-read">
+    <div class="fuzzy-plots">
+      <div data-gap><p class="fuzzy-label"><span>Distance to threat</span><output aria-live="off"></output></p></div>
+      <div data-speed><p class="fuzzy-label"><span>Closing speed</span><output aria-live="off"></output></p></div>
+    </div>
+    <ul class="rules" aria-label="Rules, with how strongly each is firing"></ul>
+    <div class="fuzzy-foot">
+      <figcaption>A live fuzzy controller. Six readable rules decide how hard the ship thrusts. <a href="projects/xfc-fuzzy-control.html">Read about the competition version</a></figcaption>
+      <button class="btn" type="button">Pause</button>
+    </div>
+  </div>
+</figure>
+  </div>
+</section>
 
-		<!-- Page Wrapper -->
-			<div id="page-wrapper">
+<section class="section" id="projects">
+  <div class="wrap">
+    <div class="section-head"><h2>Projects</h2></div>
+    <div class="lead-projects">
+      <article class="lead">
+        <div class="lead-media"><img src="images/learnneuralnet.webp" width="1256" height="706" alt="LearnNeuralNet logo"></div>
+        <h3><a href="projects/learnneuralnet.html">LearnNeuralNet</a></h3>
+        <p>A neural network library built with only NumPy and published to PyPI. Keras-style API, hand-derived backpropagation.</p>
+        <p class="meta">Solo project, Mar to Apr 2026</p>
+      </article>
+      <article class="lead">
+        <div class="lead-media"><img src="images/kessler.webp" width="995" height="665" alt="Kessler simulation with a ship surrounded by asteroids"></div>
+        <h3><a href="projects/xfc-fuzzy-control.html">XFC fuzzy control agent</a></h3>
+        <p>An interpretable asteroid-game pilot trained with imitation learning, DAgger and PPO.</p>
+        <p class="meta">Team of three, Aug 2025 to Apr 2026</p>
+      </article>
+      <article class="lead wide">
+        <div>
+          <h3><a href="projects/recon-drone.html">Autonomous recon drone</a></h3>
+          <p class="meta">Team project, Apr 2026 to present</p>
+        </div>
+        <p>I lead machine learning for a drone that scouts and returns to its starting point. Perception runs on its own computer, so a slow model does not get in the way of stable flight.</p>
+      </article>
+    </div>
+  </div>
+</section>
 
-				<!-- Header -->
-					<header id="header" class="alt">
-						<h1><a href="index.html">Justin Ortega</a></h1>
-						<nav>
-							<a href="#menu">Menu</a>
-						</nav>
-					</header>
+<section class="wrap" aria-labelledby="more">
+  <div class="section-head"><h2 id="more">More work</h2></div>
+  <ul class="index">
+<li><h3><a href="projects/image-classification.html">Image classification with CNNs</a></h3><p class="muted">One architecture across CIFAR-10, CIFAR-100 and Animals-10, plus a transfer learning test that lost to it.</p><p class="result">88% on CIFAR-10</p></li>
+<li><h3><a href="projects/movie-recommender.html">Movie recommender</a></h3><p class="muted">Three collaborative filtering methods written from scratch on MovieLens 100K.</p><p class="result">1.016 RMSE</p></li>
+<li><h3><a href="projects/solar-scavenger.html">Solar Scavenger</a></h3><p class="muted">A top-down space game built with a team in C, on a custom engine.</p><p class="result">Team-built game</p></li>
+<li><h3><a href="projects/culib-linear-algebra.html">CuLibLinearAlg</a></h3><p class="muted">A templated C++17 linear algebra library, with CUDA kernels planned next.</p><p class="result">CPU backend complete</p></li>
+<li><h3><a href="projects/airbnb-prices.html">Airbnb price prediction</a></h3><p class="muted">Decision tree, random forest and AdaBoost on about 45,000 Los Angeles listings.</p><p class="result">$51.39 RMSE</p></li>
+<li><h3><a href="https://github.com/Jort12/Naive_Bayes_Proj" target="_blank" rel="noopener">Naive Bayes from scratch (GitHub)</a></h3><p class="muted">Gaussian Naive Bayes in NumPy, compared with scikit-learn on the Pima diabetes data.</p><p class="result">69.5% vs. 70.8% accuracy</p></li>
+  </ul>
+</section>
 
-				<!-- Menu -->
-					<nav id="menu">
-						<div class="inner">
-							<h2>Menu</h2>
-							<ul class="links">
-								<li><a href="#banner">Home</a></li>
-								<li><a href="#about">About</a></li>
-								<li><a href="#featured">Featured Projects</a></li>
-								<li><a href="#current">Current Projects</a></li>
-								<li><a href="#mini">Mini Projects</a></li>
-								<li><a href="#skills">Skills</a></li>
-								<li><a href="#footer">Contact</a></li>
-								<li><a href="Justin_Ortega_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a></li>
-							</ul>
-							<a href="#" class="close">Close</a>
-						</div>
-					</nav>
+<section class="section" id="about">
+  <div class="wrap about">
+    <img src="images/justin-ortega.webp" width="660" height="825" alt="Justin Ortega in a white shirt and suspenders, in front of a tall green hedge" loading="lazy">
+    <div class="about-copy">
+      <h2>About me</h2>
+      <p>I like understanding a method well enough to build it myself. That is why I derived backpropagation by hand before leaning on PyTorch, and why I spent most of a year on controllers whose decisions you can read as rules.</p>
+      <p>My focus is autonomous systems and end-to-end machine learning, from first-principles implementation to deployment. I'm looking for applied machine learning or research-oriented roles building models for real-world tasks.</p>
+      <p>I'm studying for a Bachelor of Science in Computer Science in Machine Learning at DigiPen in Redmond, Washington.</p>
+      <div class="actions"><a class="btn" href="resume.html">Read my full resume</a></div>
+    </div>
+  </div>
+</section>
 
-				<!-- Banner -->
-					<section id="banner">
-						<div class="inner">
-							<div class="logo"><span class="icon fa-gem"></span></div>
-							<h2>Hi, I'm Justin Ortega</h2>
-							<p>Machine Learning Engineer &middot; Neural Networks &middot; Reinforcement Learning &middot; Fuzzy Systems</p>
-
-							<ul class="actions">
-								<li><a href="Justin_Ortega_Resume.pdf" class="button primary" target="_blank" rel="noopener">Download Resume</a></li>
-								<li><a href="https://github.com/Jort12" class="button" target="_blank" rel="noopener">GitHub</a></li>
-								<li><a href="https://linkedin.com/in/justinort-machine-learning/" class="button" target="_blank" rel="noopener">LinkedIn</a></li>
-							</ul>
-						</div>
-					</section>
-
-				<!-- Wrapper -->
-					<section id="wrapper">
-
-						<!-- About -->
-							<section id="about" class="wrapper spotlight style1">
-								<div class="inner">
-									<a href="#" class="image"><img src="images/homecoming.jpg" alt="Justin Ortega" /></a>
-									<div class="content">
-										<h2 class="major">About Me</h2>
-										<p>
-											I'm a Machine Learning&ndash;focused Computer Science student at DigiPen Institute of Technology,
-											with experience building intelligent systems using supervised learning, reinforcement learning,
-											and fuzzy logic.
-										</p>
-										<p>
-											My work emphasizes end-to-end model development: data preprocessing, feature engineering,
-											model training, evaluation, and experimentation in Python. I'm seeking applied ML or research-oriented roles
-											developing models that perform real-world tasks.
-										</p>
-										<a href="Justin_Ortega_Resume.pdf" class="special" target="_blank" rel="noopener">Download Resume</a>
-									</div>
-								</div>
-							</section>
-
-						<!-- Featured Project 1: LearnNeuralNet -->
-							<section id="featured" class="wrapper alt spotlight style2">
-								<div class="inner">
-									<a href="https://github.com/Jort12/LearnNeuralNet" class="image" target="_blank" rel="noopener"><img src="images/learnneuralnet_logo.png" alt="LearnNeuralNet" /></a>
-									<div class="content">
-										<h2 class="major">LearnNeuralNet &mdash; Neural Network Library from Scratch</h2>
-										<p>
-											A pip-installable neural network library built entirely with NumPy &mdash; no TensorFlow,
-											no PyTorch. Implements forward propagation, backpropagation, SGD with momentum, and
-											Xavier/He weight initialization from the ground up. Features a clean, Keras-style API
-											with <code>Sequential</code>, <code>Dense</code>, <code>compile</code>, <code>fit</code>,
-											and <code>predict</code> &mdash; plus model save/load, training history tracking, and
-											mini-batch support.
-										</p>
-										<p>
-											<strong>Install:</strong> <code>pip install LearnNeuralNet</code>
-										</p>
-										<a href="https://github.com/Jort12/LearnNeuralNet" class="special" target="_blank" rel="noopener">View on GitHub</a>
-									</div>
-								</div>
-							</section>
-
-						<!-- Featured Project 2: Fuzzy Actor-Critic -->
-							<section id="featured-2" class="wrapper spotlight style3">
-								<div class="inner">
-									<a href="https://github.com/Jort12" class="image" target="_blank" rel="noopener"><img src="images/kessler_xfc.png" alt="XFC Kessler Game" /></a>
-									<div class="content">
-										<h2 class="major">XFC &mdash; Explainable Fuzzy Competition</h2>
-										<p>
-											Developed an AI controller for a 2D asteroid defense simulation (XFC 2026 entry),
-											where agents must navigate, shoot, and avoid collisions in real time. The system
-											combines reinforcement learning with a custom Takagi&ndash;Sugeno&ndash;Kang (TSK)
-											fuzzy inference framework to maintain interpretability while achieving
-											high-performance control.
-										</p>
-										<p>
-											The architecture integrates imitation learning (ANFIS pretraining and DAgger
-											refinement) with PPO-based reinforcement learning for final policy optimization.
-											A neuro-fuzzy actor&ndash;critic design is used, where fuzzy rule activations
-											provide an interpretable state-value representation and policy updates are driven
-											through TD-error signals over fuzzy memberships.
-										</p>
-										<p>
-											The environment supports multi-agent ship control and is optimized for large-scale
-											training, running at 1000&times;+ real-time speed using compiled simulation components.
-										</p>
-										<a href="https://github.com/Jort12" class="special" target="_blank" rel="noopener">View on GitHub</a>
-									</div>
-								</div>
-							</section>
-
-						<!-- Current Projects -->
-							<section id="current" class="wrapper alt style1">
-								<div class="inner">
-									<h2 class="major">Current Projects</h2>
-									<p>
-										What I'm actively building right now.
-									</p>
-
-									<section class="features">
-										<article>
-											<h3 class="major">Autonomous Recon Drone</h3>
-											<p>
-												Building an autonomous drone system using AirSim for simulation, OpenCV for computer
-												vision, and reinforcement learning for flight control. The CV pipeline handles real-time
-												object detection via frame differencing and motion tracking, while the RL module trains
-												navigation policies in simulation before real-world deployment.
-											</p>
-										</article>
-									</section>
-								</div>
-							</section>
-
-						<!-- Mini Projects -->
-							<section id="mini" class="wrapper style4">
-								<div class="inner">
-									<h2 class="major">Mini Projects</h2>
-									<p>
-										Smaller experiments and explorations across ML, games, and data science.
-									</p>
-
-									<section class="features">
-										<article>
-											<a href="#" class="image"><img src="images/cifar_car.png" alt="CIFAR-10 Image Classification" /></a>
-											<h3 class="major">Image Classification &mdash; CNNs &amp; Transfer Learning</h3>
-											<p>
-												Built and evaluated CNNs on CIFAR-10, CIFAR-100, and a custom animals dataset
-												using TensorFlow/Keras. Achieved 87% accuracy on CIFAR-10 and 61% on CIFAR-100
-												with custom architectures, and 74% on the animals dataset using ResNet transfer
-												learning. Explored data augmentation, regularization, and fine-tuning strategies.
-											</p>
-										</article>
-
-										<article>
-											<a href="#" class="image"><img src="images/solar_scavenger_gameplay.jpg" alt="Solar Scavenger" /></a>
-											<h3 class="major">Solar Scavenger</h3>
-											<p>
-												A top-down space game built on a custom engine. Pilot a spaceship through asteroid fields,
-												collect resources, earn currency, and upgrade your ship's systems at the shop. Developed
-												with a team using C and a from-scratch engine covering game loops, physics, rendering,
-												and a full upgrade/economy system.
-											</p>
-										</article>
-
-										<article>
-											<h3 class="major">Airbnb Price Prediction</h3>
-											<p>
-												Built supervised ML models in Python to predict competitive Airbnb listing
-												prices in Los Angeles using a public Kaggle dataset. Performed data cleaning, feature
-												engineering, and missing-value handling, then trained and evaluated Decision
-												Tree, Random Forest, and AdaBoost models using RMSE and cross-validation.
-											</p>
-										</article>
-									</section>
-								</div>
-							</section>
-
-						<!-- Skills -->
-							<section id="skills" class="wrapper alt style1">
-								<div class="inner">
-									<h2 class="major">Skills</h2>
-									<section class="features">
-										<article>
-											<h3 class="major">Languages &amp; Frameworks</h3>
-											<p>
-												<strong>Languages:</strong> Python, C++, C<br>
-												<strong>ML:</strong> Supervised Learning, Reinforcement Learning, Fuzzy Logic, Neural Networks, CNNs, Feature Engineering<br>
-												<strong>Libraries:</strong> scikit-learn, NumPy, Pandas, Keras, Matplotlib, Seaborn, OpenCV
-											</p>
-										</article>
-
-										<article>
-											<h3 class="major">Tools &amp; Workflow</h3>
-											<p>
-												<strong>Tools:</strong> GitHub, Jupyter Notebook, VS Code, WSL, AirSim, Valgrind<br>
-												<strong>Concepts:</strong> End-to-end ML Pipelines, Data Preprocessing, Model Evaluation, Cross-Validation, Hyperparameter Tuning
-											</p>
-											<ul class="actions">
-												<li><a href="Justin_Ortega_Resume.pdf" class="button primary" target="_blank" rel="noopener">Resume</a></li>
-												<li><a href="https://github.com/Jort12" class="button" target="_blank" rel="noopener">GitHub</a></li>
-											</ul>
-										</article>
-									</section>
-								</div>
-							</section>
-
-					</section>
-
-				<!-- Footer -->
-					<section id="footer">
-						<div class="inner">
-							<h2 class="major">Get in touch</h2>
-							<p>
-								Want to collaborate, talk ML, or discuss a role? Email me or reach out on LinkedIn.
-							</p>
-
-							<ul class="contact">
-								<li class="icon solid fa-envelope">
-									<a href="mailto:justinortega1904@gmail.com">justinortega1904@gmail.com</a>
-								</li>
-								<li class="icon brands fa-github">
-									<a href="https://github.com/Jort12" target="_blank" rel="noopener">github.com/Jort12</a>
-								</li>
-								<li class="icon brands fa-linkedin">
-									<a href="https://linkedin.com/in/justinort-machine-learning/" target="_blank" rel="noopener">linkedin.com/in/justinort-machine-learning/</a>
-								</li>
-							</ul>
-
-							<ul class="copyright">
-								<li>&copy; Justin Ortega. All rights reserved.</li>
-								<li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
-							</ul>
-						</div>
-					</section>
-
-			</div>
-
-		<!-- Scripts -->
-			<script src="assets/js/jquery.min.js"></script>
-			<script src="assets/js/jquery.scrollex.min.js"></script>
-			<script src="assets/js/browser.min.js"></script>
-			<script src="assets/js/breakpoints.min.js"></script>
-			<script src="assets/js/util.js"></script>
-			<script src="assets/js/main.js"></script>
-
-	</body>
+<section class="wrap section" style="padding-top:0" aria-labelledby="skills">
+  <div class="section-head"><h2 id="skills">Skills</h2></div>
+  <dl class="facts">
+  <div><dt>Programming</dt><dd>Python, C++, C</dd></div>
+  <div><dt>Frameworks and libraries</dt><dd>PyTorch, TensorFlow, Keras, scikit-learn, NumPy, Pandas, Matplotlib, Seaborn, OpenCV, SciPy (familiar)</dd></div>
+  <div><dt>Machine learning</dt><dd>Supervised learning, reinforcement learning, fuzzy logic, neural networks, CNNs, feature engineering, cross-validation, hyperparameter tuning</dd></div>
+  <div><dt>Tools</dt><dd>VS Code, WSL, GitHub, Jupyter Notebook, Claude Code, AirSim, Valgrind, Docker (familiar), MySQL (familiar)</dd></div>
+  <div><dt>Interpersonal</dt><dd>Oral and written communication, teamwork, leadership</dd></div>
+</dl>
+</section>
+</main>
+<footer class="site-foot" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Get in touch</h2>
+      <p class="muted">Want to collaborate, talk machine learning, or discuss a role? Email is the fastest way to reach me.</p>
+    </div>
+    <ul>
+      <li><a href="mailto:ortegagolf@outlook.com">ortegagolf@outlook.com</a></li>
+      <li><a href="https://linkedin.com/in/justinort-machine-learning/" target="_blank" rel="noopener">LinkedIn: justinort-machine-learning</a></li>
+      <li><a href="https://github.com/Jort12" target="_blank" rel="noopener">GitHub: Jort12</a></li>
+      <li><a href="Justin_Ortega_Resume.pdf">Resume (PDF)</a></li>
+    </ul>
+  </div>
+</footer>
+<script src="js/fuzzy.js" defer></script>
+</body>
 </html>

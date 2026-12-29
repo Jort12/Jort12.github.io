@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Airbnb price prediction | Justin Ortega</title>
+<meta name="description" content="Predicting nightly prices for Los Angeles listings with three tree-based models.">
+<meta property="og:title" content="Airbnb price prediction | Justin Ortega">
+<meta property="og:description" content="Predicting nightly prices for Los Angeles listings with three tree-based models.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jort12.github.io/projects/airbnb-prices.html">
+<link rel="icon" href="../images/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&amp;family=JetBrains+Mono&amp;display=swap">
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <nav class="wrap" aria-label="Main">
+    <a class="name" href="../index.html">Justin Ortega</a>
+    <ul>
+      <li><a href="../index.html#projects">Projects</a></li>
+      <li><a href="../index.html#about">About</a></li>
+      <li><a href="../resume.html">Resume</a></li>
+      <li><a href="https://github.com/Jort12" target="_blank" rel="noopener">GitHub</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="main">
+<div class="proj-head"><div class="wrap">
+  <div class="proj-title">
+    <h1>Airbnb price prediction</h1>
+    <p class="lede">Predicting nightly prices for Los Angeles listings with three tree-based models. Choosing the right data mattered far more than choosing the model.</p>
+    <div class="actions"><a class="btn primary" href="https://github.com/Jort12/ML1_Final_Proj" target="_blank" rel="noopener">View on GitHub</a>
+</div>
+  </div>
+  <dl class="facts">
+<div><dt>Built with</dt><dd>Python, scikit-learn, Pandas</dd></div>
+<div><dt>Data</dt><dd>About 45,000 listings, 24 columns</dd></div>
+  </dl>
+</div></div>
+<div class="wrap proj-body">
+<section class="block"><h2>Results</h2><div class="scroll" tabindex="0" role="region" aria-label="Test error in dollars per night (RMSE, lower is better), listings up to $300"><table><caption>Test error in dollars per night (RMSE, lower is better), listings up to $300</caption><thead><tr><th scope="col">Model</th><th scope="col">RMSE</th><td></td></tr></thead><tbody>
+<tr class=best><th scope="row">Random forest, tuned</th><td>$51.39</td><td class="meter" aria-hidden="true"><i style="--v:0.8565"></i></td></tr>
+<tr><th scope="row">Decision tree, pruned</th><td>$51.44</td><td class="meter" aria-hidden="true"><i style="--v:0.8573333333333333"></i></td></tr>
+<tr><th scope="row">AdaBoost, tuned</th><td>$52.71</td><td class="meter" aria-hidden="true"><i style="--v:0.8785000000000001"></i></td></tr>
+</tbody></table></div><p class="muted">An unpruned decision tree scored $52.12. The forest and AdaBoost were tuned over 100 candidates with 5-fold cross-validation.</p></section><section class="block split"><h2>Outliers were the real problem</h2><div class="prose"><p>Prices ran up to about $56,000 a night against a mean near $298. With those rows included, error sat between $600 and $1,000. Limiting the problem to listings at or under $300 brought it to around $50. The trade-off is that the model says nothing about luxury listings.</p></div></section><section class="block split"><h2>Four features were enough</h2><div class="prose"><p>Feature importance pointed to capacity: guests, beds, bedrooms and bathrooms. Dropping neighborhood, property type and other noisy categories reduced overfitting and made pruning much faster.</p></div></section><section class="block split"><h2>What I would change</h2><div class="prose"><p>I filled missing review scores with the average, but a listing with no reviews has no score. It needs its own flag. I would also train a separate model per property type, since a studio and a four-bedroom house are priced differently.</p></div></section>
+</div>
+<nav class="next" aria-label="More projects"><div class="wrap">
+  <a href="../index.html#projects">All projects</a>
+  <a href="learnneuralnet.html">Next: LearnNeuralNet</a>
+</div></nav>
+</main>
+<footer class="site-foot" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Get in touch</h2>
+      <p class="muted">Want to collaborate, talk machine learning, or discuss a role? Email is the fastest way to reach me.</p>
+    </div>
+    <ul>
+      <li><a href="mailto:ortegagolf@outlook.com">ortegagolf@outlook.com</a></li>
+      <li><a href="https://linkedin.com/in/justinort-machine-learning/" target="_blank" rel="noopener">LinkedIn: justinort-machine-learning</a></li>
+      <li><a href="https://github.com/Jort12" target="_blank" rel="noopener">GitHub: Jort12</a></li>
+      <li><a href="../Justin_Ortega_Resume.pdf">Resume (PDF)</a></li>
+    </ul>
+  </div>
+</footer>
+
+</body>
+</html>

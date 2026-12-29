@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Movie recommender | Justin Ortega</title>
+<meta name="description" content="Three collaborative filtering methods, written without a recommender library and compared on MovieLens 100K, where 95% of the ratings are missing.">
+<meta property="og:title" content="Movie recommender | Justin Ortega">
+<meta property="og:description" content="Three collaborative filtering methods, written without a recommender library and compared on MovieLens 100K, where 95% of the ratings are missing.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jort12.github.io/projects/movie-recommender.html">
+<link rel="icon" href="../images/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&amp;family=JetBrains+Mono&amp;display=swap">
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <nav class="wrap" aria-label="Main">
+    <a class="name" href="../index.html">Justin Ortega</a>
+    <ul>
+      <li><a href="../index.html#projects">Projects</a></li>
+      <li><a href="../index.html#about">About</a></li>
+      <li><a href="../resume.html">Resume</a></li>
+      <li><a href="https://github.com/Jort12" target="_blank" rel="noopener">GitHub</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="main">
+<div class="proj-head"><div class="wrap">
+  <div class="proj-title">
+    <h1>Movie recommender</h1>
+    <p class="lede">Three collaborative filtering methods, written without a recommender library and compared on MovieLens 100K, where 95% of the ratings are missing.</p>
+    <div class="actions"><a class="btn primary" href="https://github.com/Jort12/Recommender_System_Proj" target="_blank" rel="noopener">View on GitHub</a>
+</div>
+  </div>
+  <dl class="facts">
+<div><dt>Team</dt><dd>Aviral Gusain and Justin Ortega</dd></div>
+<div><dt>Built with</dt><dd>Python, NumPy, scikit-learn</dd></div>
+<div><dt>Data</dt><dd>943 users, 1,682 movies</dd></div>
+  </dl>
+</div></div>
+<div class="wrap proj-body">
+<section class="block"><h2>Results</h2><div class="scroll" tabindex="0" role="region" aria-label="Rating error on the test split, in stars (RMSE, lower is better)"><table><caption>Rating error on the test split, in stars (RMSE, lower is better)</caption><thead><tr><th scope="col">Method</th><th scope="col">RMSE</th><td></td></tr></thead><tbody>
+<tr class=best><th scope="row">Matrix factorization, 10 factors</th><td>1.016</td><td class="meter" aria-hidden="true"><i style="--v:0.8466666666666667"></i></td></tr>
+<tr><th scope="row">Nearest neighbors, k = 10</th><td>1.054</td><td class="meter" aria-hidden="true"><i style="--v:0.8783333333333334"></i></td></tr>
+<tr><th scope="row">Clustered neighbors, 4 clusters</th><td>1.124</td><td class="meter" aria-hidden="true"><i style="--v:0.9366666666666668"></i></td></tr>
+</tbody></table></div></section><section class="block split"><h2>Clustering made it worse</h2><div class="prose"><p>Grouping users by taste first should give better neighbors. It gave worse ones. To cluster at all, I filled each user's missing ratings with their average, which made about 95% of every user's data a single number. K-means ended up grouping people by how generous they are, not by what they like.</p></div></section><section class="block split"><h2>Fewer factors won</h2><div class="prose"><p>Matrix factorization was best at 10 latent factors and got worse beyond 20. At 100 factors, the model was memorizing the filled-in averages. It is also the fastest at prediction time, since each rating is one dot product.</p></div></section><section class="block split"><h2>Rest of the system</h2><div class="prose"><p>The project also includes a knowledge-based recommender that filters by genre, year, rating and runtime, which helps new users with no history. A hybrid blends the two and leans on collaborative filtering as a user rates more films.</p></div></section>
+</div>
+<nav class="next" aria-label="More projects"><div class="wrap">
+  <a href="../index.html#projects">All projects</a>
+  <a href="solar-scavenger.html">Next: Solar Scavenger</a>
+</div></nav>
+</main>
+<footer class="site-foot" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Get in touch</h2>
+      <p class="muted">Want to collaborate, talk machine learning, or discuss a role? Email is the fastest way to reach me.</p>
+    </div>
+    <ul>
+      <li><a href="mailto:ortegagolf@outlook.com">ortegagolf@outlook.com</a></li>
+      <li><a href="https://linkedin.com/in/justinort-machine-learning/" target="_blank" rel="noopener">LinkedIn: justinort-machine-learning</a></li>
+      <li><a href="https://github.com/Jort12" target="_blank" rel="noopener">GitHub: Jort12</a></li>
+      <li><a href="../Justin_Ortega_Resume.pdf">Resume (PDF)</a></li>
+    </ul>
+  </div>
+</footer>
+
+</body>
+</html>

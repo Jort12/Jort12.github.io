@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Image classification with CNNs | Justin Ortega</title>
+<meta name="description" content="I trained the same convolutional network on three datasets of rising difficulty, then tested it against transfer learning.">
+<meta property="og:title" content="Image classification with CNNs | Justin Ortega">
+<meta property="og:description" content="I trained the same convolutional network on three datasets of rising difficulty, then tested it against transfer learning.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jort12.github.io/projects/image-classification.html">
+<link rel="icon" href="../images/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&amp;family=JetBrains+Mono&amp;display=swap">
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <nav class="wrap" aria-label="Main">
+    <a class="name" href="../index.html">Justin Ortega</a>
+    <ul>
+      <li><a href="../index.html#projects">Projects</a></li>
+      <li><a href="../index.html#about">About</a></li>
+      <li><a href="../resume.html">Resume</a></li>
+      <li><a href="https://github.com/Jort12" target="_blank" rel="noopener">GitHub</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="main">
+<div class="proj-head"><div class="wrap">
+  <div class="proj-title">
+    <h1>Image classification with CNNs</h1>
+    <p class="lede">I trained the same convolutional network on three datasets of rising difficulty, then tested it against transfer learning. The simple network won, and the reason was the interesting part.</p>
+    <div class="actions"><a class="btn primary" href="https://github.com/Jort12/Proj2-CNN" target="_blank" rel="noopener">View on GitHub</a>
+</div>
+  </div>
+  <dl class="facts">
+<div><dt>Built with</dt><dd>Python, TensorFlow, Keras</dd></div>
+<div><dt>Data</dt><dd>CIFAR-10, CIFAR-100, Animals-10</dd></div>
+  </dl>
+</div></div>
+<div class="wrap proj-body">
+<section class="block"><h2>Results</h2><div class="scroll" tabindex="0" role="region" aria-label="Validation accuracy"><table><caption>Validation accuracy</caption><thead><tr><th scope="col">Dataset</th><th scope="col">Model</th><th scope="col">Accuracy</th><td></td></tr></thead><tbody>
+<tr class=best><th scope="row">CIFAR-10</th><td>Custom CNN</td><td>88%</td><td class="meter" aria-hidden="true"><i style="--v:0.88"></i></td></tr>
+<tr><th scope="row">CIFAR-100</th><td>Custom CNN</td><td>62%</td><td class="meter" aria-hidden="true"><i style="--v:0.62"></i></td></tr>
+<tr><th scope="row">Animals-10</th><td>Custom CNN</td><td>74%</td><td class="meter" aria-hidden="true"><i style="--v:0.74"></i></td></tr>
+<tr><th scope="row">Animals-10</th><td>ResNet50, frozen</td><td>56%</td><td class="meter" aria-hidden="true"><i style="--v:0.56"></i></td></tr>
+</tbody></table></div></section><section class="block split"><h2>One network, three problems</h2><div class="prose"><p>Only the output layer changes between datasets, so differences in accuracy come from the data. Four blocks double the filters from 32 to 256, each with two 3x3 convolutions, batch normalization and pooling. Global average pooling keeps the classifier small.</p>
+<p>Every run used AdamW, early stopping, and augmentation built into the model graph.</p></div></section><section class="block split"><h2>Why ResNet50 lost</h2><div class="prose"><p>Transfer learning usually wins on small photo datasets. Here it trailed by about 18 points, for two reasons I can point to:</p>
+<ul><li>The backbone was fully frozen, so it could not adapt to these photos.</li>
+<li>I rescaled pixels to 0 to 1 instead of using ResNet50's own preprocessing, which shifted the inputs away from what its weights expect.</li></ul>
+<p>Unfreezing the top layers and fixing the preprocessing should reverse the result. A pretrained model still has to be used correctly.</p></div></section><section class="block split"><h2>Overfitting</h2><div class="prose"><p>CIFAR-100 and Animals-10 both ended with roughly a 10-point gap between training and validation accuracy. With around 500 and 1,150 images per class, stronger augmentation such as MixUp or RandAugment is what I would try first.</p>
+<figure><img src="../images/cifar_car.png" width="416" height="413" alt="A red car from CIFAR-10, enlarged so that its 32 by 32 pixels are visible"><figcaption class="caption">What the network sees: a CIFAR-10 car at 32 by 32 pixels.</figcaption></figure></div></section>
+</div>
+<nav class="next" aria-label="More projects"><div class="wrap">
+  <a href="../index.html#projects">All projects</a>
+  <a href="movie-recommender.html">Next: Movie recommender</a>
+</div></nav>
+</main>
+<footer class="site-foot" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Get in touch</h2>
+      <p class="muted">Want to collaborate, talk machine learning, or discuss a role? Email is the fastest way to reach me.</p>
+    </div>
+    <ul>
+      <li><a href="mailto:ortegagolf@outlook.com">ortegagolf@outlook.com</a></li>
+      <li><a href="https://linkedin.com/in/justinort-machine-learning/" target="_blank" rel="noopener">LinkedIn: justinort-machine-learning</a></li>
+      <li><a href="https://github.com/Jort12" target="_blank" rel="noopener">GitHub: Jort12</a></li>
+      <li><a href="../Justin_Ortega_Resume.pdf">Resume (PDF)</a></li>
+    </ul>
+  </div>
+</footer>
+
+</body>
+</html>
